@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huffman Coding</title>
+  <meta name="description" content="Huffman compression, visualized — the tree, the codes, and how many bits you save." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="bar"><h1>Huffman Coding <span>· optimal prefix codes, visualized</span></h1></header>
+
+  <main class="wrap">
+    <section>
+      <label for="text">Text to compress</label>
+      <textarea id="text" spellcheck="false">huffman coding gives frequent characters short codes and rare ones long codes</textarea>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <div class="cols">
+      <section class="col">
+        <h2>Code table</h2>
+        <div id="codes" class="codes"></div>
+      </section>
+      <section class="col">
+        <h2>Encoded bits <span id="rt" class="rt"></span></h2>
+        <pre id="bits" class="bits"></pre>
+      </section>
+    </div>
+
+    <section>
+      <h2>The tree</h2>
+      <p class="hint">Left edge = <code>0</code>, right edge = <code>1</code>. A character's code is the path from the root down to it.</p>
+      <div class="treewrap"><svg id="tree"></svg></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Greedy algorithm: keep merging the two least-frequent nodes until one tree is left. Frequent
+    characters end up near the root (short codes), rare ones near the leaves (long codes) — and no
+    code is a prefix of another, so decoding is unambiguous. Engine round-trips and is tested in node.
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
